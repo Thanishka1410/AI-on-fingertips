@@ -1,42 +1,54 @@
 # AskMe
 
-AskMe is a desktop AI agent built with Electron, React, TypeScript, Tailwind CSS, LangChain, and Gemini. It works as a local personal assistant for chat and safe file organization.
+AskMe is a simple web AI chatbot built with React, TypeScript, Vite, Tailwind CSS, and Gemini API.
+
+It works as a response-giving assistant for:
+
+- General questions
+- Weather
+- Calculator queries
+- Date
+- Time
+- Voice input
+- Optional text-to-speech responses
+- Chat history stored in the browser
+
+## Tech Stack
+
+- React.js
+- TypeScript
+- Vite
+- Tailwind CSS
+- Gemini API
+- Browser localStorage for chat history and settings
 
 ## Features
 
-- ChatGPT-style chat UI with chat history and new chats
-- Gemini API integration through LangChain
-- Local conversation memory in a JSON database
-- Voice input and optional text-to-speech responses
-- Secure Electron preload API with context isolation
-- Folder picker based scanning
-- File categorization, rename suggestions, duplicate detection, search, preview, apply, and undo
-- Safety-first file operations: AskMe never scans the whole system and never moves files without confirmation
+- Chat interface
+- New chat option
+- Chat history sidebar
+- Typing indicator
+- Voice input using browser speech recognition
+- Text-to-speech response option
+- Gemini-powered general answers
+- Built-in date and time replies
+- Built-in calculator support
+- Weather lookup using Open-Meteo
 
-## Folder Structure
+## Project Structure
 
 ```text
 AskMe
-├─ electron
-│  ├─ main
-│  │  ├─ agentService.ts      # LangChain/Gemini chat workflow and tool routing
-│  │  ├─ fileService.ts       # Local folder scan, categorize, move, undo, duplicate logic
-│  │  ├─ localDb.ts           # Local JSON database in Electron userData
-│  │  └─ main.ts              # Electron window and IPC handlers
-│  ├─ preload
-│  │  └─ preload.ts           # Secure renderer API bridge
-│  └─ shared
-│     └─ types.ts             # Shared app, chat, file, and settings types
 ├─ src
-│  ├─ App.tsx                 # React desktop UI screens
-│  ├─ index.css               # Tailwind CSS and global styles
-│  ├─ main.tsx                # React entry
-│  └─ vite-env.d.ts           # Renderer globals and preload API typing
-├─ dist                       # Built React app
-├─ dist-electron              # Built Electron backend
+│  ├─ App.tsx           # Main chat UI
+│  ├─ browserAskMe.ts   # Browser chat logic, Gemini, weather, calculator, date/time
+│  ├─ index.css         # Tailwind/global styles
+│  ├─ main.tsx          # React entry
+│  └─ vite-env.d.ts     # Browser/global typings
+├─ public
 ├─ package.json
-├─ tsconfig.electron.json
-└─ vite.config.ts
+├─ vite.config.ts
+└─ README.md
 ```
 
 ## Installation
@@ -45,27 +57,29 @@ AskMe
 npm.cmd install
 ```
 
-PowerShell may block `npm.ps1` on some Windows machines. Use `npm.cmd` if that happens.
-
-## Development
-
-```powershell
-npm.cmd run dev
-```
-
-This starts Vite, watches the Electron TypeScript files, waits for both builds, then launches the Electron desktop app.
+Use `npm.cmd` on Windows if PowerShell blocks `npm.ps1`.
 
 ## Gemini Setup
 
-AskMe reads `GEMINI_API_KEY` from a local `.env` file and also lets you override it from Settings.
+Create a `.env` file in the project root:
 
-1. Copy `.env.example` to `.env`.
-2. Set `GEMINI_API_KEY`.
-3. Open AskMe.
-4. Keep the default model or set another Gemini chat model in Settings.
-5. Save settings if you want the UI value to override `.env`.
+```text
+VITE_GEMINI_API_KEY=your_gemini_api_key_here
+```
 
-The `.env` file is ignored by Git. Settings are stored locally in Electron's user data JSON file.
+You can also paste the API key inside the app's Settings screen. Settings are saved in browser localStorage.
+
+## Run Locally
+
+```powershell
+npm.cmd run web
+```
+
+Open:
+
+```text
+http://127.0.0.1:5173
+```
 
 ## Build
 
@@ -73,25 +87,20 @@ The `.env` file is ignored by Git. Settings are stored locally in Electron's use
 npm.cmd run build
 ```
 
-This compiles the React renderer and Electron main/preload code.
-
-## Windows Installer
-
-```powershell
-npm.cmd run dist
-```
-
-The installer output is written to:
+## Example Prompts
 
 ```text
-release/
+hi
+weather in Hyderabad
+25 * 18
+calculate (50 + 20) / 2
+date
+time
 ```
 
-## Safety Rules
+## Notes
 
-- AskMe scans only the manually selected folder.
-- AskMe does not scan the whole computer automatically.
-- AskMe shows a preview before organization.
-- AskMe moves or renames files only after the user clicks Apply Selected.
-- AskMe records undo history for confirmed organization actions.
-- File access stays local through Electron main-process IPC.
+- This version is focused on web chat only.
+- File organizer features were removed.
+- Chat history is stored locally in the browser.
+- Weather data is fetched from Open-Meteo.
